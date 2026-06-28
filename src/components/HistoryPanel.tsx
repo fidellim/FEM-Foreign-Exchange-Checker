@@ -16,17 +16,13 @@ type HistoryPanelProps = {
 
 export function HistoryPanel({ base, target, range, series, stats, loading, error, onRangeChange }: HistoryPanelProps) {
   return (
-    <section className="panel history-panel" id="history-panel" role="tabpanel" aria-labelledby="history-tab">
-      <div className="stats-grid">
-        <Stat label="Open" value={formatNumber(stats.open, 4)} />
-        <Stat label="Last" value={loading ? 'Loading' : formatNumber(stats.last, 4)} />
-        <Stat label="Change" value={`${stats.change >= 0 ? '+' : ''}${formatNumber(stats.change, 4)}`} trend={stats.change} />
-        <Stat label="% change" value={`${stats.percent >= 0 ? '▲' : '▼'} ${formatPercent(stats.percent)}`} trend={stats.percent} />
-      </div>
-      <div className="panel-toolbar">
-        <div>
-          <h2>{base}/{target}</h2>
-          <p>{formatNumber(stats.last, 4)} · ECB latest</p>
+    <section className="history-panel" id="history-panel" role="tabpanel" aria-labelledby="history-tab">
+      <div className="history-controls">
+        <div className="stats-grid" aria-label={`${base} to ${target} range statistics`}>
+          <Stat label="Open" value={formatNumber(stats.open, 4)} />
+          <Stat label="Last" value={loading ? 'Loading' : formatNumber(stats.last, 4)} />
+          <Stat label="Change" value={`${stats.change >= 0 ? '+' : ''}${formatNumber(stats.change, 4)}`} trend={stats.change} />
+          <Stat label="% change" value={`${stats.percent >= 0 ? '▲' : '▼'} ${formatPercent(stats.percent)}`} trend={stats.percent} />
         </div>
         <div className="range-group" aria-label="Date range selector">
           {CHART_RANGES.map((item) => (
@@ -43,14 +39,20 @@ export function HistoryPanel({ base, target, range, series, stats, loading, erro
           ))}
         </div>
       </div>
-      {error ? (
-        <div className="chart-empty">
-          <strong>No chart data available</strong>
-          <span>We couldn't load rate history for {base}/{target} right now. This usually clears up in a minute.</span>
+      <div className="panel chart-panel">
+        <div className="panel-toolbar">
+          <h2>{base}/{target}</h2>
+          <p>{formatNumber(stats.last, 4)} · ECB latest</p>
         </div>
-      ) : (
-        <RateChart series={series} />
-      )}
+        {error ? (
+          <div className="chart-empty">
+            <strong>No chart data available</strong>
+            <span>We couldn't load rate history for {base}/{target} right now. This usually clears up in a minute.</span>
+          </div>
+        ) : (
+          <RateChart series={series} />
+        )}
+      </div>
     </section>
   );
 }

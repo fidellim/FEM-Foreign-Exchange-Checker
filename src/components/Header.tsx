@@ -12,8 +12,7 @@ export function Header({ currencyCount, children }: HeaderProps) {
         <a className="logo-link" href="/" aria-label="FX Checker home">
           <img src="/assets/images/logo.svg" alt="FX Checker" />
         </a>
-        <p>Currencies · EOD · ECB data</p>
-        <span className="count-pill">{currencyCount || '--'}</span>
+        <p>{currencyCount || '--'} currencies · EOD · ECB data</p>
       </div>
       {children}
     </header>
