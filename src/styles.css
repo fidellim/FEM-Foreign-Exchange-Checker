@@ -320,6 +320,25 @@ p {
   }
 }
 
+@keyframes chart-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes chart-area-rise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.74);
+  }
+}
+
+@keyframes chart-grid-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-track {
     animation: none;
@@ -745,15 +764,21 @@ p {
 
 .rate-chart line {
   stroke: var(--chart-grid);
+  animation: chart-grid-fade 320ms ease-out both;
 }
 
 .rate-chart text {
   fill: var(--muted);
   font-size: 11px;
+  animation: chart-grid-fade 420ms ease-out both;
 }
 
 .chart-area {
   fill: url("#chartFill");
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: chart-area-rise 640ms ease-out both;
 }
 
 .chart-line {
@@ -762,6 +787,18 @@ p {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: chart-line-draw 840ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rate-chart line,
+  .rate-chart text,
+  .chart-area,
+  .chart-line {
+    animation: none;
+  }
 }
 
 .chart-empty,

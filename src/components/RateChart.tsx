@@ -35,10 +35,17 @@ export function RateChart({ series }: RateChartProps) {
   const ticks = [max, min + spread / 2, min];
   const xTicks = getXAxisTicks(points);
   const showXAxisYears = hasMultipleYears(xTicks);
+  const animationKey = `${series[0].date}-${series.at(-1)?.date}-${series.length}`;
 
   return (
     <div className="chart-wrap">
-      <svg className="rate-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Rate history line chart">
+      <svg
+        key={animationKey}
+        className="rate-chart"
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Rate history line chart"
+      >
         <defs>
           <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor="#d5ff00" stopOpacity="0.42" />
@@ -55,7 +62,7 @@ export function RateChart({ series }: RateChartProps) {
           );
         })}
         <path className="chart-area" d={areaPath} />
-        <path className="chart-line" d={linePath} />
+        <path className="chart-line" d={linePath} pathLength={1} />
         {xTicks.map((point, index) => (
           <text key={`${point.date}-${index}`} x={point.x} y={height - 4} textAnchor={getXAxisAnchor(index, xTicks.length)}>
             {formatDateLabel(point.date, showXAxisYears)}
