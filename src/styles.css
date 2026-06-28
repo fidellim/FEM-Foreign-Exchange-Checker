@@ -165,7 +165,7 @@ p {
   display: flex;
   width: max-content;
   gap: 0;
-  animation: ticker 30s linear infinite;
+  animation: ticker 52s linear infinite;
   will-change: transform;
 }
 
@@ -704,24 +704,35 @@ p {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgb(0 0 0 / 62%);
+  background: transparent;
+}
+
+.picker-backdrop--base .currency-picker {
+  left: max(16px, calc(50% - 444px));
+}
+
+.picker-backdrop--target .currency-picker {
+  right: max(16px, calc(50% - 478px));
 }
 
 .currency-picker {
-  width: min(420px, 100%);
-  max-height: min(680px, calc(100vh - 32px));
-  padding: 14px;
+  position: fixed;
+  top: 321px;
+  width: min(376px, calc(100vw - 32px));
+  max-height: min(466px, calc(100vh - 337px));
+  padding: 6px;
   overflow: auto;
+  background: var(--surface-2);
+  border-color: #4a4a4d;
+  border-radius: 6px;
 }
 
 .picker-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 .picker-top h2 {
@@ -731,13 +742,13 @@ p {
 .search-field {
   display: grid;
   grid-template-columns: 18px 1fr;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
-  min-height: 42px;
-  padding: 0 12px;
+  min-height: 46px;
+  padding: 0 14px;
   margin-bottom: 14px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: transparent;
+  border: 1px solid #7b7b82;
   border-radius: 6px;
 }
 
@@ -748,18 +759,21 @@ p {
 .search-field input {
   height: 40px;
   padding: 0;
+  color: var(--text);
   border: 0;
   background: transparent;
 }
 
 .currency-group + .currency-group {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .group-heading {
   display: flex;
   justify-content: space-between;
+  padding: 0 10px 8px;
   margin-bottom: 8px;
+  border-bottom: 1px solid #333437;
 }
 
 .group-heading h3,
@@ -772,17 +786,24 @@ p {
 .currency-row {
   display: grid;
   grid-template-columns: 22px 44px minmax(0, 1fr) 18px;
-  gap: 9px;
+  gap: 10px;
   align-items: center;
   width: 100%;
-  min-height: 42px;
-  padding: 8px;
+  min-height: 46px;
+  padding: 8px 10px;
   text-align: left;
+  border-color: transparent;
+  background: transparent;
 }
 
 .currency-row + .currency-row,
 .currency-group li + li {
-  margin-top: 5px;
+  margin-top: 0;
+}
+
+.currency-row:hover,
+.currency-row:focus-visible {
+  background: var(--surface-3);
 }
 
 .currency-row span {
@@ -867,6 +888,21 @@ p {
 
   .range-group {
     justify-self: start;
+  }
+
+  .picker-backdrop {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 62%);
+  }
+
+  .picker-backdrop--base .currency-picker,
+  .picker-backdrop--target .currency-picker,
+  .currency-picker {
+    position: static;
+    width: min(420px, 100%);
+    max-height: min(680px, calc(100vh - 32px));
   }
 }
 

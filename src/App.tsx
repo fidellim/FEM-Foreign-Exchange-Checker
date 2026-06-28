@@ -169,6 +169,7 @@ function App() {
           title={pickerSide === 'base' ? 'Send currency' : 'Receive currency'}
           currencies={currencies}
           selected={pickerSide === 'base' ? base : target}
+          side={pickerSide}
           onSelect={chooseCurrency}
           onClose={() => setPickerSide(null)}
         />

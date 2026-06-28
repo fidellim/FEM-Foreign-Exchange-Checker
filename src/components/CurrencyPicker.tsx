@@ -9,11 +9,12 @@ type CurrencyPickerProps = {
   title: string;
   currencies: CurrencyMap;
   selected: CurrencyCode;
+  side: 'base' | 'target';
   onSelect: (code: CurrencyCode) => void;
   onClose: () => void;
 };
 
-export function CurrencyPicker({ title, currencies, selected, onSelect, onClose }: CurrencyPickerProps) {
+export function CurrencyPicker({ title, currencies, selected, side, onSelect, onClose }: CurrencyPickerProps) {
   const [query, setQuery] = useState('');
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -64,7 +65,7 @@ export function CurrencyPicker({ title, currencies, selected, onSelect, onClose 
   }
 
   return (
-    <div className="picker-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className={`picker-backdrop picker-backdrop--${side}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <div
         className="currency-picker"
         role="dialog"
@@ -74,9 +75,6 @@ export function CurrencyPicker({ title, currencies, selected, onSelect, onClose 
       >
         <div className="picker-top">
           <h2 id="currency-picker-title">{title}</h2>
-          <button className="icon-button" type="button" onClick={onClose} aria-label="Close currency picker">
-            ×
-          </button>
         </div>
         <label className="search-field">
           <Icon name="search" />

@@ -33,6 +33,7 @@ export function RateChart({ series }: RateChartProps) {
   const linePath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
   const areaPath = `${linePath} L ${points.at(-1)?.x} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
   const ticks = [max, min + spread / 2, min];
+  const xTicks = getXAxisTicks(points);
 
   return (
     <div className="chart-wrap">
@@ -54,9 +55,26 @@ export function RateChart({ series }: RateChartProps) {
         })}
         <path className="chart-area" d={areaPath} />
         <path className="chart-line" d={linePath} />
-        <text x={padding.left} y={height - 4}>{formatDateLabel(points[0].date)}</text>
-        <text x={width - 92} y={height - 4}>{formatDateLabel(points.at(-1)?.date ?? points[0].date)}</text>
+        {xTicks.map((point, index) => (
+          <text key={`${point.date}-${index}`} x={point.x} y={height - 4} textAnchor={getXAxisAnchor(index, xTicks.length)}>
+            {formatDateLabel(point.date)}
+          </text>
+        ))}
       </svg>
     </div>
   );
+}
+
+function getXAxisTicks(points: { date: string; x: number }[]) {
+  const tickCount = points.length > 60 ? 5 : points.length > 14 ? 4 : 3;
+  const indexes = Array.from({ length: Math.min(tickCount, points.length) }, (_, index) =>
+    Math.round((index / (Math.min(tickCount, points.length) - 1 || 1)) * (points.length - 1)),
+  );
+  return Array.from(new Set(indexes)).map((index) => points[index]);
+}
+
+function getXAxisAnchor(index: number, count: number) {
+  if (index === 0) return 'start';
+  if (index === count - 1) return 'end';
+  return 'middle';
 }
