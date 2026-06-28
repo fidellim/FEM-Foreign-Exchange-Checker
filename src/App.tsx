@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { getRate, getSeries, getStats } from './lib/calculations';
 import { COMPARE_CURRENCIES, DEFAULT_AMOUNT, DEFAULT_BASE, DEFAULT_TARGET, MARKET_PAIRS } from './lib/constants';
 import { formatMoney, pairId } from './lib/format';
-import type { AppTab, ChartRange, ConversionEntry, CurrencyCode, FavoritePair } from './lib/types';
+import type { AppTab, ChartRange, ConversionEntry, CurrencyCode, FavoritePair, Theme } from './lib/types';
 import { useCurrencies, useHistoryRates, useLatestRates } from './hooks/useFrankfurter';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { ComparePanel } from './components/ComparePanel';
@@ -38,6 +38,7 @@ function App() {
   const [activeTab, setActiveTab] = useLocalStorage<AppTab>('fx:tab', 'history');
   const [favorites, setFavorites] = useLocalStorage<FavoritePair[]>('fx:favorites', []);
   const [log, setLog] = useLocalStorage<ConversionEntry[]>('fx:log', []);
+  const [theme, setTheme] = useLocalStorage<Theme>('fx:theme', 'dark');
   const [range, setRange] = useState<ChartRange>('1m');
   const [pickerSide, setPickerSide] = useState<PickerSide>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -139,8 +140,12 @@ function App() {
   } satisfies Record<AppTab, ReactElement>;
 
   return (
-    <div className="app">
-      <Header currencyCount={Object.keys(currencies).length}>
+    <div className="app" data-theme={theme}>
+      <Header
+        currencyCount={Object.keys(currencies).length}
+        theme={theme}
+        onThemeToggle={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+      >
         <MarketTicker latest={marketState.data} />
       </Header>
       <main className="dashboard">

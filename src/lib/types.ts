@@ -23,6 +23,8 @@ export type ChartRange = '1d' | '1w' | '1m' | '3m' | '1y' | '5y';
 
 export type AppTab = 'history' | 'compare' | 'favorites' | 'log';
 
+export type Theme = 'dark' | 'light';
+
 export type FavoritePair = {
   id: string;
   base: CurrencyCode;

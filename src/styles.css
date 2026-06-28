@@ -21,9 +21,61 @@
   --positive: #52ff20;
   --negative: #ff4f55;
   --blue: #2d6fff;
+  --on-accent: #101400;
+  --ticker-bg: #101012;
+  --ticker-border: #242428;
+  --ticker-divider: #2c2c30;
+  --swap-bg: #0c0e0e;
+  --range-bg: #171719;
+  --panel-sheen: rgb(255 255 255 / 4%);
+  --chart-glow: rgb(216 255 24 / 12%);
+  --chart-grid: rgb(255 255 255 / 8%);
+  --highlight-line: rgb(216 255 24 / 55%);
+  --soft-accent: rgb(216 255 24 / 18%);
+  --soft-accent-bg: rgb(216 255 24 / 6%);
+  --soft-accent-border: rgb(216 255 24 / 24%);
+  --picker-border: #4a4a4d;
+  --search-border: #7b7b82;
+  --backdrop: rgb(0 0 0 / 62%);
   --shadow: 0 24px 70px rgb(0 0 0 / 48%);
   --radius: 8px;
   --focus: 0 0 0 2px #020303, 0 0 0 4px var(--accent);
+}
+
+.app[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7ef;
+  --surface: #ffffff;
+  --surface-2: #eef1e7;
+  --surface-3: #dde3d1;
+  --line: #cfd6c4;
+  --line-strong: #96bd00;
+  --text: #181b16;
+  --muted: #687260;
+  --dim: #8b9484;
+  --accent: #9bc900;
+  --accent-dark: #e9f6b0;
+  --positive: #168a2f;
+  --negative: #c9343b;
+  --blue: #225fc7;
+  --on-accent: #111700;
+  --ticker-bg: #e7ebdf;
+  --ticker-border: #cbd3bf;
+  --ticker-divider: #cbd3bf;
+  --swap-bg: #e7ebdf;
+  --range-bg: #e7ebdf;
+  --panel-sheen: rgb(255 255 255 / 58%);
+  --chart-glow: rgb(155 201 0 / 18%);
+  --chart-grid: rgb(24 27 22 / 12%);
+  --highlight-line: rgb(155 201 0 / 62%);
+  --soft-accent: rgb(155 201 0 / 18%);
+  --soft-accent-bg: rgb(155 201 0 / 12%);
+  --soft-accent-border: rgb(155 201 0 / 32%);
+  --picker-border: #c3cbbb;
+  --search-border: #9ca891;
+  --backdrop: rgb(24 27 22 / 38%);
+  --shadow: 0 24px 70px rgb(68 77 57 / 18%);
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
 }
 
 * {
@@ -115,6 +167,10 @@ p {
   width: 119px;
 }
 
+.app[data-theme="light"] .logo-link img {
+  filter: brightness(0) saturate(100%);
+}
+
 .brand-row p,
 .ticker-label,
 .card-label,
@@ -137,6 +193,55 @@ p {
   word-spacing: 8px;
 }
 
+.header-tools {
+  display: flex;
+  justify-self: end;
+  gap: 18px;
+  align-items: center;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 82px;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.theme-toggle::before {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 22px;
+  height: 22px;
+  content: "";
+  background: var(--accent);
+  border-radius: 50%;
+  transition: transform 180ms ease;
+}
+
+.theme-toggle[aria-checked="true"]::before {
+  transform: translateX(48px);
+}
+
+.theme-toggle span {
+  width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.theme-toggle[aria-checked="true"] span {
+  text-align: left;
+}
+
 .ticker {
   display: grid;
   grid-template-columns: 138px 1fr;
@@ -144,8 +249,8 @@ p {
   align-items: center;
   min-height: 40px;
   overflow: hidden;
-  background: #101012;
-  border-block: 1px solid #242428;
+  background: var(--ticker-bg);
+  border-block: 1px solid var(--ticker-border);
 }
 
 .ticker-label {
@@ -155,7 +260,7 @@ p {
   align-items: center;
   height: 40px;
   padding: 0 16px;
-  color: #060707;
+  color: var(--on-accent);
   background: var(--accent);
   font-weight: 700;
   line-height: 1.05;
@@ -181,7 +286,7 @@ p {
   min-height: 40px;
   padding: 0 28px;
   white-space: nowrap;
-  border-right: 1px solid #2c2c30;
+  border-right: 1px solid var(--ticker-divider);
 }
 
 .ticker-item strong,
@@ -216,7 +321,7 @@ p {
 .converter-card,
 .panel,
 .currency-picker {
-  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 14rem), var(--surface);
+  background: linear-gradient(180deg, var(--panel-sheen), transparent 14rem), var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -242,7 +347,7 @@ p {
 
 .converter-body {
   overflow: hidden;
-  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 14rem), var(--surface);
+  background: linear-gradient(180deg, var(--panel-sheen), transparent 14rem), var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
   box-shadow: var(--shadow);
@@ -347,7 +452,7 @@ p {
   width: 48px;
   height: 48px;
   margin: 0;
-  background: #0c0e0e;
+  background: var(--swap-bg);
 }
 
 .swap-button img,
@@ -412,13 +517,13 @@ p {
 }
 
 .ghost-button.is-active {
-  color: #101400;
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
 
 .primary-button {
-  color: #101400;
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -475,7 +580,7 @@ p {
   height: 18px;
   place-items: center;
   color: var(--accent);
-  background: rgb(216 255 24 / 18%);
+  background: var(--soft-accent);
   border-radius: 999px;
   font-size: 10px;
 }
@@ -554,7 +659,7 @@ p {
   justify-self: end;
   gap: 0;
   padding: 2px;
-  background: #171719;
+  background: var(--range-bg);
   border: 0;
   border-radius: 8px;
 }
@@ -577,7 +682,7 @@ p {
 .chart-wrap {
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgb(216 255 24 / 12%), transparent 70%),
+    linear-gradient(180deg, var(--chart-glow), transparent 70%),
     var(--surface-2);
   border: 0;
   border-radius: 0;
@@ -590,7 +695,7 @@ p {
 }
 
 .rate-chart line {
-  stroke: rgb(255 255 255 / 8%);
+  stroke: var(--chart-grid);
 }
 
 .rate-chart text {
@@ -643,7 +748,7 @@ p {
 }
 
 .data-list li.is-highlighted {
-  border-color: rgb(216 255 24 / 55%);
+  border-color: var(--highlight-line);
 }
 
 .currency-summary {
@@ -723,7 +828,7 @@ p {
   padding: 6px;
   overflow: auto;
   background: var(--surface-2);
-  border-color: #4a4a4d;
+  border-color: var(--picker-border);
   border-radius: 6px;
 }
 
@@ -748,7 +853,7 @@ p {
   padding: 0 14px;
   margin-bottom: 14px;
   background: transparent;
-  border: 1px solid #7b7b82;
+  border: 1px solid var(--search-border);
   border-radius: 6px;
 }
 
@@ -773,7 +878,7 @@ p {
   justify-content: space-between;
   padding: 0 10px 8px;
   margin-bottom: 8px;
-  border-bottom: 1px solid #333437;
+  border-bottom: 1px solid var(--line);
 }
 
 .group-heading h3,
@@ -868,8 +973,8 @@ p {
 
   .rate-line {
     padding: 12px;
-    background: rgb(216 255 24 / 6%);
-    border: 1px solid rgb(216 255 24 / 24%);
+    background: var(--soft-accent-bg);
+    border: 1px solid var(--soft-accent-border);
     border-radius: 6px;
   }
 
@@ -894,7 +999,7 @@ p {
     display: grid;
     place-items: center;
     padding: 16px;
-    background: rgb(0 0 0 / 62%);
+    background: var(--backdrop);
   }
 
   .picker-backdrop--base .currency-picker,
@@ -918,6 +1023,12 @@ p {
 
   .brand-row {
     grid-template-columns: 1fr;
+  }
+
+  .header-tools {
+    justify-self: start;
+    width: 100%;
+    justify-content: space-between;
   }
 
   .brand-row p {

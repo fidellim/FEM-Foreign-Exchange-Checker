@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -54,5 +55,18 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /check the rate/i })).toBeInTheDocument();
     expect(await screen.findByText(/1 USD = 0.86 EUR/i)).toBeInTheDocument();
     expect(await screen.findAllByText('USD/EUR')).not.toHaveLength(0);
+  });
+
+  it('lets users toggle and persist the light theme', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    const toggle = screen.getByRole('switch', { name: /use light theme/i });
+
+    expect(container.firstElementChild).toHaveAttribute('data-theme', 'dark');
+
+    await user.click(toggle);
+
+    expect(container.firstElementChild).toHaveAttribute('data-theme', 'light');
+    expect(window.localStorage.getItem('fx:theme')).toBe('"light"');
   });
 });
