@@ -34,6 +34,7 @@ export function RateChart({ series }: RateChartProps) {
   const areaPath = `${linePath} L ${points.at(-1)?.x} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
   const ticks = [max, min + spread / 2, min];
   const xTicks = getXAxisTicks(points);
+  const showXAxisYears = hasMultipleYears(xTicks);
 
   return (
     <div className="chart-wrap">
@@ -57,7 +58,7 @@ export function RateChart({ series }: RateChartProps) {
         <path className="chart-line" d={linePath} />
         {xTicks.map((point, index) => (
           <text key={`${point.date}-${index}`} x={point.x} y={height - 4} textAnchor={getXAxisAnchor(index, xTicks.length)}>
-            {formatDateLabel(point.date)}
+            {formatDateLabel(point.date, showXAxisYears)}
           </text>
         ))}
       </svg>
@@ -77,4 +78,8 @@ function getXAxisAnchor(index: number, count: number) {
   if (index === 0) return 'start';
   if (index === count - 1) return 'end';
   return 'middle';
+}
+
+function hasMultipleYears(points: { date: string }[]) {
+  return new Set(points.map((point) => point.date.slice(0, 4))).size > 1;
 }

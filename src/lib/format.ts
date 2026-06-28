@@ -18,8 +18,12 @@ export function formatPercent(value: number) {
   return `${value >= 0 ? '+' : ''}${formatNumber(value, 2)}%`;
 }
 
-export function formatDateLabel(date: string) {
-  return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(new Date(`${date}T00:00:00`));
+export function formatDateLabel(date: string, includeYear = false) {
+  return new Intl.DateTimeFormat('en', {
+    month: 'short',
+    day: 'numeric',
+    ...(includeYear ? { year: 'numeric' } : {}),
+  }).format(new Date(`${date}T00:00:00`));
 }
 
 export function relativeTime(timestamp: number, now = Date.now()) {
