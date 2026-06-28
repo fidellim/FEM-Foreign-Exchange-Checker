@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
 import { getRate, getSeries, getStats } from './lib/calculations';
-import { COMPARE_CURRENCIES, DEFAULT_AMOUNT, DEFAULT_BASE, DEFAULT_TARGET } from './lib/constants';
+import { COMPARE_CURRENCIES, DEFAULT_AMOUNT, DEFAULT_BASE, DEFAULT_TARGET, MARKET_PAIRS } from './lib/constants';
 import { formatMoney, pairId } from './lib/format';
 import type { AppTab, ChartRange, ConversionEntry, CurrencyCode, FavoritePair } from './lib/types';
 import { useCurrencies, useHistoryRates, useLatestRates } from './hooks/useFrankfurter';
@@ -44,7 +44,9 @@ function App() {
 
   const currenciesState = useCurrencies();
   const symbols = useMemo(() => Array.from(new Set([target, ...COMPARE_CURRENCIES])), [target]);
+  const marketSymbols = useMemo(() => Array.from(new Set(MARKET_PAIRS.map(([, pairTarget]) => pairTarget))), []);
   const latestState = useLatestRates(base, symbols);
+  const marketState = useLatestRates(DEFAULT_BASE, marketSymbols);
   const historyState = useHistoryRates(base, target, range);
 
   const currencies = currenciesState.data ?? fallbackCurrencies;
@@ -139,7 +141,7 @@ function App() {
   return (
     <div className="app">
       <Header currencyCount={Object.keys(currencies).length}>
-        <MarketTicker latest={latestState.data} />
+        <MarketTicker latest={marketState.data} />
       </Header>
       <main className="dashboard">
         <ConverterCard

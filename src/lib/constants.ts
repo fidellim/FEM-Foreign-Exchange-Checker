@@ -25,11 +25,17 @@ export const MARKET_PAIRS = [
   ['USD', 'EUR'],
   ['USD', 'GBP'],
   ['USD', 'JPY'],
-  ['USD', 'CAD'],
-  ['USD', 'AUD'],
   ['USD', 'CHF'],
+  ['USD', 'AUD'],
+  ['USD', 'CAD'],
+  ['USD', 'NZD'],
+  ['USD', 'SGD'],
   ['USD', 'INR'],
   ['USD', 'CNY'],
+  ['USD', 'HKD'],
+  ['USD', 'MXN'],
+  ['USD', 'BRL'],
+  ['USD', 'ZAR'],
 ] as const;
 
 export const CHART_RANGES: ChartRange[] = ['1d', '1w', '1m', '3m', '1y', '5y'];

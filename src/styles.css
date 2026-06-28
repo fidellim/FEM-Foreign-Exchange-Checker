@@ -165,6 +165,13 @@ p {
   display: flex;
   width: max-content;
   gap: 0;
+  animation: ticker 30s linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
 }
 
 .ticker-item {
@@ -187,6 +194,12 @@ p {
 @keyframes ticker {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
   }
 }
 
