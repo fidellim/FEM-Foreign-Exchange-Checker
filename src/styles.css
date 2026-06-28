@@ -781,10 +781,9 @@ p {
 
 @media (max-width: 900px) {
   .app {
-    padding: 0 24px 40px;
+    padding: 0 0 40px;
   }
 
-  .site-header,
   .dashboard {
     max-width: 720px;
   }
@@ -792,7 +791,7 @@ p {
   .dashboard {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding-top: 32px;
+    padding: 32px 24px 0;
   }
 
   .converter-card {
@@ -860,7 +859,7 @@ p {
 
 @media (max-width: 560px) {
   .app {
-    padding: 0 16px 16px;
+    padding: 0 0 16px;
   }
 
   .brand-row {
@@ -890,7 +889,7 @@ p {
   }
 
   .dashboard {
-    padding-top: 32px;
+    padding: 32px 16px 0;
   }
 
   .converter-card,
