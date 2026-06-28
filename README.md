@@ -39,7 +39,7 @@ Users should be able to:
 
 ### Screenshot
 
-![Design preview for the FX Checker challenge](./preview.jpg)
+![Screenshot of the completed FX Checker app](./assets/screenshot.png)
 
 ### Links
 
