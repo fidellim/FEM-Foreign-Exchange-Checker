@@ -37,6 +37,7 @@
   --picker-border: #4a4a4d;
   --search-border: #7b7b82;
   --backdrop: rgb(0 0 0 / 62%);
+  --icon-filter: none;
   --shadow: 0 24px 70px rgb(0 0 0 / 48%);
   --radius: 8px;
   --focus: 0 0 0 2px #020303, 0 0 0 4px var(--accent);
@@ -74,6 +75,7 @@
   --picker-border: #c3cbbb;
   --search-border: #9ca891;
   --backdrop: rgb(24 27 22 / 38%);
+  --icon-filter: brightness(0) saturate(100%) invert(8%) sepia(10%) saturate(712%) hue-rotate(52deg) brightness(95%) contrast(90%);
   --shadow: 0 24px 70px rgb(68 77 57 / 18%);
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
 }
@@ -148,6 +150,8 @@ p {
 .app {
   min-height: 100vh;
   padding: 0 0 48px;
+  color: var(--text);
+  background: var(--bg);
 }
 
 .site-header {
@@ -461,6 +465,12 @@ p {
 .currency-button img:last-child {
   width: 16px;
   height: 16px;
+  filter: var(--icon-filter);
+}
+
+.search-field img,
+.currency-row img:not(.flag) {
+  filter: var(--icon-filter);
 }
 
 .rate-line {
