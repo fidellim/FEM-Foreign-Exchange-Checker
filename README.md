@@ -43,8 +43,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: Not published yet
-- Live Site URL: Not deployed yet
+- Solution URL: [Solution Site](https://www.frontendmentor.io/solutions/fx-checker-using-react-typescript-yQthGm25NO)
+- Live Site URL: [Live Site](https://fem-foreign-exchange-checker.netlify.app/)
 
 ## My process
 
@@ -133,4 +133,6 @@ npm run build
 
 ## Author
 
-- Frontend Mentor - Profile not added yet
+- Website - [Fidel Lim](https://fidellim-portfolio.netlify.app/)
+- Frontend Mentor - [@fidellim](https://www.frontendmentor.io/profile/fidellim)
+- Github - [@fidellim](https://github.com/fidellim)
