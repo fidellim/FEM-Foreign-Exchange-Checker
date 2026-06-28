@@ -14,9 +14,9 @@ export function RateChart({ series }: RateChartProps) {
     );
   }
 
-  const width = 760;
+  const width = 948;
   const height = 276;
-  const padding = { top: 18, right: 14, bottom: 28, left: 40 };
+  const padding = { top: 18, right: 2, bottom: 28, left: 40 };
   const values = series.map((point) => point.value);
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -31,7 +31,7 @@ export function RateChart({ series }: RateChartProps) {
   });
 
   const linePath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
-  const areaPath = `${linePath} L ${points.at(-1)?.x} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
+  const areaPath = `${linePath} L ${width - padding.right} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
   const ticks = [max, min + spread / 2, min];
   const xTicks = getXAxisTicks(points);
   const showXAxisYears = hasMultipleYears(xTicks);
